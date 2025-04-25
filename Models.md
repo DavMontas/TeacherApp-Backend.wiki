@@ -1,6 +1,6 @@
+### 📄 Users Table
 
-## User
-
+```sql
 CREATE TABLE IF NOT EXISTS users (
     id           bigserial PRIMARY KEY,
     username     varchar(255) NOT NULL,
