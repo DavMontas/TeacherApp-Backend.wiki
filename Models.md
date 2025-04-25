@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS users (
 ### 📄 Profiles Table
 
 ``` sql
-CREATE TABLE IF NOT EXISTS users (
+CREATE TABLE IF NOT EXISTS profiles (
     id           bigserial PRIMARY KEY,
     first_name   varchar(255) NOT NULL,
     last_name    varchar(255) NOT NULL,
