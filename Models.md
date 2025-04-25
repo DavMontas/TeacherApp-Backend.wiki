@@ -47,4 +47,5 @@ CREATE TABLE IF NOT EXISTS profile_bank_account_details (
     CONSTRAINT       fk_profile FOREIGN KEY (profiles_id) REFERENCES profiles(id)
     CONSTRAINT       fk_bank_account_detail FOREIGN KEY (user_id) REFERENCES bank_account_details(id)
 );
+
 ```
