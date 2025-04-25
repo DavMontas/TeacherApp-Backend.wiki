@@ -1,7 +1,7 @@
 
 ## User
 
-CREATE TABLE IF NOT EXISTS users(
+`CREATE TABLE IF NOT EXISTS users(
     id bigserial PRIMARY KEY,
     username varchar(255) NOT NULL,
     first_name varchar(255) NOT NULL, 
@@ -10,4 +10,4 @@ CREATE TABLE IF NOT EXISTS users(
     role smallint,
     password bytea NOT NULL,
     created_at timestamp(0) with time zone NOT NULL DEFAULT NOW()
-)
+)`
