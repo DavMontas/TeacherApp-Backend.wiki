@@ -37,3 +37,14 @@ CREATE TABLE IF NOT EXISTS bank_account_details (
 );
 
 ```
+
+### 📄 Profile_BankAccountDetail Table
+``` sql
+CREATE TABLE IF NOT EXISTS profile_bank_account_details (
+    id                            bigserial PRIMARY KEY,
+    profiles_id                   bigint NOT NULL,
+    bank_account_details_id       bigint NOT NULL,
+    CONSTRAINT       fk_profile FOREIGN KEY (profiles_id) REFERENCES profiles(id)
+    CONSTRAINT       fk_bank_account_detail FOREIGN KEY (user_id) REFERENCES bank_account_details(id)
+);
+```
