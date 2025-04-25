@@ -1,8 +1,13 @@
-type User struct {
-    ID           uuid.UUID `json:"id" db:"id"`
-    Name         string    `json:"name" db:"name"`
-    Email        string    `json:"email" db:"email"`
-    PasswordHash string    `json:"password_hash" db:"password_hash"`
-    Role         Role      `json:"role" db:"role"`
-    CreatedAt    time.Time `json:"created_at" db:"created_at"`
-}
+
+## User
+
+CREATE TABLE IF NOT EXISTS users(
+    id bigserial PRIMARY KEY,
+    username varchar(255) NOT NULL,
+    first_name varchar(255) NOT NULL, 
+    last_name varchar(255) NOT NULL, 
+    email citext UNIQUE NOT NULL,
+    role smallint,
+    password bytea NOT NULL,
+    created_at timestamp(0) with time zone NOT NULL DEFAULT NOW()
+)
