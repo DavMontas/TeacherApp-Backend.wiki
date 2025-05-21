@@ -11,10 +11,10 @@ CREATE TABLE IF NOT EXISTS users (
 
 ```
 
-### 📄 Profiles Table
+### 📄 User Profiles Table
 
 ``` sql
-CREATE TABLE IF NOT EXISTS profiles (
+CREATE TABLE IF NOT EXISTS user_profiles (
     id               bigserial PRIMARY KEY,
     identification   varchar(255),
     first_name       varchar(255) NOT NULL,
@@ -26,16 +26,16 @@ CREATE TABLE IF NOT EXISTS profiles (
 
 ```
 
-### 📄 BankAccountDetails Table
+### 📄 BankAccounts Table
 
 ```sql
-CREATE TABLE IF NOT EXISTS bank_account_details (
+CREATE TABLE IF NOT EXISTS bank_accounts (
     id                   bigserial PRIMARY KEY,
     bank_name            varchar(255) NOT NULL,
     bank_account_number  varchar(255) NOT NULL,
-    profiles_id          bigint NOT NULL,
+    user_profiles_id          bigint NOT NULL,
     created_at           timestamp(0) with time zone NOT NULL DEFAULT NOW(),
-    CONSTRAINT           fk_profile FOREIGN KEY (profiles_id) REFERENCES profiles(id)
+    CONSTRAINT           fk_profile FOREIGN KEY (user_profiles_id) REFERENCES user_profiles(id)
 );
 
 ```
